@@ -42,12 +42,25 @@ All of these dependencies are included in the nix shell environment, through `fl
 ### Use a Virtual Environment
 
 We recommend using a virtual environment, preferably through `uv`, given it is currently the only tool that understands the workspace setup (you can read more about it in [the uv docs](https://docs.astral.sh/uv/concepts/projects/workspaces/)).
-
-```
+## For macOS/Linux:
+```Bash
 uv venv supabase-py
 source supabase-py/bin/activate
 uv sync
 ```
+## For Windows (PowerShell):
+```PowerShell
+uv venv supabase-py
+supabase-py\Scripts\activate
+uv sync
+```
+## For Windows (Command Prompt):
+```cmd
+uv venv supabase-py
+supabase-py\Scripts\activate.bat
+uv sync
+```
+
 
 If you're using nix, the generated `python` executable should have the correct dependencies installed for the whole workspace, given it is derived from the root's `pyproject.toml` using [uv2nix](https://github.com/pyproject-nix/uv2nix).
 
